@@ -32,8 +32,6 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v6
       - name: Download calendar-gen
         run: |
           gh release download --repo makihiro3/calendar-gen \
@@ -45,7 +43,6 @@ jobs:
       - name: Generate calendar data
         run: |
           mkdir -p dist
-          cp -f index.html dist/
           ./calendar-gen dist/ind-cf70270ec79949ab.json \
             "${{ secrets.CALENDAR_URL_0 }}" \
             "${{ secrets.CALENDAR_URL_1 }}"
